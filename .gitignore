@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+# neuropil build artifacts
+vendor/neuropil/build/
+vendor/neuropil/bindings/python_cffi/_neuropil*.so
+vendor/neuropil/bindings/python_cffi/_neuropil.c
+# runtime logs
+*.log

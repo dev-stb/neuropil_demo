@@ -1,0 +1,13 @@
+diff --git a/build.sh b/build.sh
+index cc2ffaab..7c793f89 100755
+--- a/build.sh
++++ b/build.sh
+@@ -11,7 +11,7 @@ mkdir -p build
+ CC=${CC:-clang}
+ 
+ echo "Precompiling neuropil.h"
+-CDEF=$(${CC} -E ../../include/neuropil.h | egrep -v "^#")
++CDEF=$(${CC} -E @neuropil@/include/neuropil.h | egrep -v "^#")
+ 
+ if [ $? == 0 ]
+ then

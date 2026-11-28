@@ -1,0 +1,7 @@
+# npchat app dependencies (neuropil itself is vendored under vendor/neuropil
+# and its Python CFFI binding is built by scripts/build_neuropil.sh)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# neuropil python binding runtime:
+cffi>=1.15
+setuptools>=61
