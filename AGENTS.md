@@ -21,7 +21,8 @@ npchat/
   __init__.py
   mesh.py        NeuropilMesh — wraps one neuropil node; pump thread; MX props; dispatch
   chat.py        ChatBackend — rooms, history, local fan-out, mesh relay, de-dup
-  main.py        FastAPI app (REST + WebSocket); lifespan; asyncio bridge; env config
+  main.py        FastAPI app (REST + WebSocket); lifespan; asyncio bridge; env config; serves frontend
+frontend/        bundled web UI (vanilla HTML/CSS/JS, no build step; served at / + /assets)
 vendor/neuropil/ vendored neuropil C library + python bindings (patched, see below)
 scripts/
   build_neuropil.sh   cmake + ninja build libneuropil.so + CFFI _neuropil

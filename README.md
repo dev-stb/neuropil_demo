@@ -61,6 +61,10 @@ PORT=8080 ./scripts/run.sh
 `scripts/run.sh` sets `PYTHONPATH` + `LD_LIBRARY_PATH` for the vendored
 neuropil, builds it on first run, and starts `uvicorn npchat.main:app`.
 
+A **bundled web chat UI** ships in `frontend/` (no build step) and is served
+at **`/`** — open `http://127.0.0.1:8000/` in a browser. It talks to the
+same REST + WebSocket API.
+
 ### Configuration (env)
 
 | var | default | meaning |

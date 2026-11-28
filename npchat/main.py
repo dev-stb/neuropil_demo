@@ -22,9 +22,12 @@ import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .chat import ChatBackend
@@ -85,6 +88,24 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="npchat", version="0.1.0", lifespan=lifespan)
+
+# ---------------------------------------------------------------------
+# bundled web frontend (static; no build step)
+# ---------------------------------------------------------------------
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
+if (FRONTEND_DIR / "assets").is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=FRONTEND_DIR / "assets"),
+        name="assets",
+    )
+
+
+@app.get("/", include_in_schema=False)
+async def index() -> FileResponse:
+    """Serve the chat web UI."""
+    return FileResponse(FRONTEND_DIR / "index.html")
 
 
 # ---------------------------------------------------------------------
@@ -178,11 +199,14 @@ async def websocket_room(websocket: WebSocket, room: str, sender: str = "anonymo
                 await websocket.send_json(msg)
 
         async def client_to_mesh() -> None:
-            while True:
-                raw = await websocket.receive_text()
-                text, who = _parse_client_frame(raw, sender)
-                if text is not None:
-                    chat.send_message(room, who, text)
+            try:
+                while True:
+                    raw = await websocket.receive_text()
+                    text, who = _parse_client_frame(raw, sender)
+                    if text is not None:
+                        chat.send_message(room, who, text)
+            except WebSocketDisconnect:
+                return  # normal client close; nothing to report
 
         sender_task = asyncio.create_task(sender_to_clients())
         receiver_task = asyncio.create_task(client_to_mesh())
